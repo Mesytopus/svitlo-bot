@@ -38,14 +38,13 @@ The operator publishes a schedule, but the real cuts don't always follow it. Two
 
 ```mermaid
 flowchart LR
-  relay[Smart relay<br>on the boiler] -- heartbeat every minute --> worker[Cloudflare Worker]
-  worker -- boiler schedule --> relay
-  plan[Published<br>outage schedule] --> worker
-  worker <--> db[(D1 database)]
-  worker <--> telegram[Telegram chat]
+  relay[Smart relay] -- heartbeat --> worker[Cloudflare Worker]
+  plan[Outage schedule] -- JSON --> worker
+  worker --> card[Live card in Telegram]
+  worker --> db[(D1 database)]
 ```
 
-The relay has no battery, so its heartbeat is the power sensor. When it stops for three minutes, the power is considered off. After the power returns, the relay reports its uptime, and the bot works out the exact time it came back.
+The relay sits on the boiler and has no battery, so its heartbeat works as a power sensor. It comes every minute, and the worker answers with the boiler schedule. When it stops for three minutes, the power is considered off. After the power returns, the relay reports its uptime, and the bot works out the exact time it came back.
 
 | Where                            | What it does                                                                                 |
 | -------------------------------- | -------------------------------------------------------------------------------------------- |
