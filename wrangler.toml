@@ -1,0 +1,11 @@
+name = "svitlo-bot"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "svitlo"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
