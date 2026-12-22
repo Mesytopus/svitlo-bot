@@ -3,13 +3,38 @@
   "version": "1.0.0",
   "private": true,
   "description": "Telegram bot for homes with scheduled power cuts: outage alerts, plan-versus-actual chart, smart boiler heating",
-  "type": "module",
+  "keywords": [
+    "telegram-bot",
+    "cloudflare-workers",
+    "home-automation",
+    "power-outage",
+    "ukraine"
+  ],
   "license": "MIT",
-  "scripts": {
-    "test": "node --test",
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+  "author": "Yaroslav Yaremchuk (https://theyy.design)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mesytopus/svitlo-bot.git"
   },
-  "engines": { "node": ">=22.13" },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply svitlo --remote",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.ts\"",
+    "typecheck": "tsc",
+    "lint": "biome ci",
+    "format": "biome check --write",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.2"
+  }
 }
